@@ -135,6 +135,7 @@ PARTS = [
     Part("AMPG", "stub", "L-27", None, "Amp sleeve clip", "s1-5", BLACK, stub_dir=(-2.6, 0.6)),
     # Stage 1, step 6a: chip, its power, and VREF
     Part("W3", "jumper", "j32", "R+32", "Chip power (pin 8 → +9V)", "s1-6a", RED),
+    Part("C5", "cap", "i32", "R-33", "C5 100nF (pin 8 → ground)", "s1-6a"),
     Part("W4", "jumper", "a35", "L-35", "Chip ground (pin 4)", "s1-6a", BLACK),
     Part("W5", "jumper", "d32", "d33", "Chip pin 1 ↔ pin 2", "s1-6a", ORANGE),
     Part("W6", "jumper", "g33", "g34", "Chip pin 7 ↔ pin 6", "s1-6a", ORANGE),
@@ -176,9 +177,9 @@ PARTS = [
     Part("VIN", "jumper", "j2", "R+2", "Seed pin 39 (VIN) → +9V", "s2-8", RED),
 ]
 
-# The TL072 sits in rows 32-35, notch up (toward the Seed), straddling the gap.
+# The op amp chip sits in rows 32-35, notch up (toward the Seed), straddling the gap.
 CHIP_ROWS = (32, 35)
-CHIP_PINS = {  # hole -> TL072 pin
+CHIP_PINS = {  # hole -> op amp pin
     "e32": 1, "e33": 2, "e34": 3, "e35": 4,
     "f32": 8, "f33": 7, "f34": 6, "f35": 5,
 }
@@ -270,7 +271,7 @@ def chip_svg() -> list[str]:
     cx = (x1 + x2) / 2
     out.append(f'<path d="M {cx - 6} {y1} A 6 6 0 0 0 {cx + 6} {y1}" fill="#888"/>')
     out.append(svg_text(cx, y1 - 4, "notch", 9, "middle", fill="#555"))
-    out.append(svg_text(cx, (y1 + y2) / 2 + 4, "TL072", 10, "middle", "bold", "#fff"))
+    out.append(svg_text(cx, (y1 + y2) / 2 + 4, "OP AMP", 9, "middle", "bold", "#fff"))
     for hole, pin in CHIP_PINS.items():
         x, y = hole_xy(hole)
         out.append(f'<rect x="{x - 4}" y="{y - 4}" width="8" height="8" fill="#c0c0c0" stroke="#555"/>')

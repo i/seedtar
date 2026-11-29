@@ -59,7 +59,7 @@ If the red and blue lines on your board are in different spots, follow the **col
 ### Parts that have a direction
 - **Electrolytic capacitor** (the can-shaped kind, 10µF and up): the **long leg is +**. The stripe printed on the side marks the **−** leg.
 - **LED:** the **long leg is +**.
-- **TL072 chip:** it has a notch or dot at one end. On the breadboard the notch points **up, toward the Seed**. Pin 1 is top-left. The pins count **down** the left side to 4, then **up** the right side to 8.
+- **Op amp chip:** it has a notch or dot at one end. On the breadboard the notch points **up, toward the Seed**. Pin 1 is top-left. The pins count **down** the left side to 4, then **up** the right side to 8.
 
 ```
           notch
@@ -102,6 +102,7 @@ Every Seed pin used in this plan:
 - Unplug the USB and the battery before moving wires.
 - Start every speaker and amp at **low volume**, then turn it up.
 - Unplug the battery when you finish for the day.
+- Only plug a **passive** guitar into the buffer, like a stock Strat. Active pickups, a boost pedal or anything line-level can push the Seed's audio input past its **±1.8V** limit.
 
 ---
 
@@ -121,13 +122,14 @@ Every Seed pin used in this plan:
 | Alligator clip leads | 4 | | |
 | Multimeter | 1 | Must have DC volts, a continuity "beep", and a **10A** socket. Cheap ones are fine. | |
 | 9V battery + snap clip | 1 | | |
-| TL072 op amp | 1 | See the op-amp table below. | |
+| Op amp chip | 1 | **OPA2134PA** is the best choice. See the op-amp table below. | |
 | 1MΩ resistor | 1 | R1 | |
 | 10kΩ resistor | 2 | R2, R3 | |
 | 1kΩ resistor | 1 | R4 | |
 | 100Ω resistor | 1 | R5 | |
 | 100kΩ resistor | 1 | R6 | |
 | 47nF capacitor | 1 | C1. Small, no direction. Marked "473". Anything from 22nF ("223") to 100nF ("104") works. | |
+| 100nF capacitor | 1 | C5. Small, no direction. Marked "104". | |
 | 47µF electrolytic capacitor | 1 | C2. Anything from 22µF to 100µF works. | |
 | 10µF electrolytic capacitor | 2 | C3, C4 | |
 | Phone or laptop with a headphone jack | 1 | A USB-C-to-headphone dongle is fine. | |
@@ -139,12 +141,13 @@ Every Seed pin used in this plan:
 
 | Printed on the chip | Use it on 9V? |
 |---|---|
-| TL072, TL082, TL062 | **Yes.** Best choice. |
-| NE5532, OPA2134, OPA1652 | **Yes.** Good. |
+| OPA2134PA | **Yes. Best choice.** Rated for 9V, with plenty of room for a loud guitar. |
+| TL072CP, TL082CP | **Works for testing.** They're only rated from 10V up. On 9V a very hard strum can make the sound suddenly break up. |
+| NE5532 | **Works**, but it's made for low-impedance sources. With the 1MΩ input it's noisier and sits off-center. |
 | LM358 | **Works**, but sounds a bit rough. OK for testing. |
 | MCP6002, MCP6004 | **No.** 9V destroys it. It's limited to 6V. |
 
-All of the chips marked **Yes** use the same pin layout, so the instructions don't change.
+Every chip in this table has the same pin layout, so the instructions don't change. The plan calls it the **op amp**.
 
 **Resistor colors** (4-band). If your resistors have 5 bands or you can't read them, measure them with the multimeter on Ω (ohms).
 
@@ -191,7 +194,7 @@ This program copies whatever comes into the Seed's audio input straight out of i
    - pin 1 (square pad) goes in **d1**
    - pin 40 goes in **h1**
    - pin 20 goes in **d20**
-4. Press down gently and evenly until all 40 pins are in.
+4. Press down gently and evenly until all 40 pins are in. You should see 3 free holes (a, b, c) to the left of the Seed and 2 (i, j) to the right.
 5. Add these wires:
 
 | Part | One end goes in | Other end goes in |
@@ -241,7 +244,7 @@ Add four **loose wires**. Each one has one end in the board and the other end fr
 3. Make sure the two clips **don't touch each other**.
 4. Plug a guitar cable into the amp or speaker. On its free plug, clip the **tip** to the **amp tip** wire and the **sleeve** to the **amp sleeve** wire.
 5. Plug the Seed into the Mac. USB powers it.
-6. Turn the amp to low volume. Play music on the phone at about half volume.
+6. Turn the amp to low volume. Start the music on the phone at about **10%** volume, then turn it up until it's comfortable.
 
 - [ ] **Check:** you hear the music from the amp.
 
@@ -264,7 +267,7 @@ Keep the battery **off its clip** until the end of 6b.
 
 [![Stage 1, step 6a](diagrams/s1-6a.svg)](diagrams/s1-6a.svg)
 
-1. Push the **TL072** across the middle gap with its **notch pointing up**, toward the Seed:
+1. Push the **op amp** across the middle gap with its **notch pointing up**, toward the Seed:
    - pin 1 in **e32**
    - pin 4 in **e35**
    - pin 8 in **f32**
@@ -274,6 +277,7 @@ Keep the battery **off its clip** until the end of 6b.
 | Part | One end goes in | Other end goes in |
 |---|---|---|
 | Chip power (pin 8 → +9V) | j32 | red rail (right), row 32 |
+| C5 100nF (pin 8 → ground) | i32 | blue rail (right), row 33 |
 | Chip ground (pin 4) | a35 | blue rail (left), row 35 |
 | Chip pin 1 ↔ pin 2 | d32 | d33 |
 | Chip pin 7 ↔ pin 6 | g33 | g34 |
@@ -283,7 +287,7 @@ Keep the battery **off its clip** until the end of 6b.
 | C2 47µF | b39 **(+ / long leg)** | blue rail (left), row 41 (− / stripe / short leg) |
 | Chip pin 5 → VREF | g35 | e39 |
 
-Row 39 on the left (a39–e39) is **VREF**: R2 and R3 split the 9V in half there.
+Row 39 on the left (a39–e39) is **VREF**: R2 and R3 split the 9V in half there. **C5** sits right next to pin 8 and smooths the chip's power. Keep its legs short.
 
 ##### 6b. Signal parts + battery
 
@@ -301,16 +305,21 @@ Row 39 on the left (a39–e39) is **VREF**: R2 and R3 split the 9V in half there
 
 Row 37 on the left (a37–e37) is the **guitar input**. You clip the guitar on in step 8.
 
+**R4** limits the current into the Seed's input if the signal ever gets too big. It isn't a complete guard, which is why the safety rules say passive guitar only.
+
 This is the circuit you just built:
 
 ```
-GUITAR (row 37) ──C1──┬──────── TL072 pin 3 (+)
-                      │                          TL072 pin 1 ──┬──C3(+)──R4──wire── Seed pin 16
-                     R1 1MΩ                      TL072 pin 2 ──┘
+GUITAR (row 37) ──C1──┬──────── op amp pin 3 (+)
+                      │                         op amp pin 1 ──┬──C3(+)──R4──wire── Seed pin 16
+                     R1 1MΩ                     op amp pin 2 ──┘
                       │
                VREF (row 39) ──R2── +9V
                              ──R3── ground
                              ──C2(+)── ground
+
+op amp pin 8 ── +9V
+             ──C5── ground (right next to the chip)
 
 Seed pin 18 ──C4(+)──┬──R5── OUT (b25)
                      R6
@@ -326,10 +335,10 @@ Seed pin 18 ──C4(+)──┬──R5── OUT (b25)
 
 | Touch the red probe to | What that is | You should see |
 |---|---|---|
-| h32 | TL072 pin 8 | about 9V (8–9.6) |
+| h32 | Op amp pin 8 | about 9V (8–9.6) |
 | the top leg of R2 (d39) | VREF | about half of the first number (≈ 4.5V) |
-| a34 | TL072 pin 3 | same as VREF |
-| a32 | TL072 pin 1 | same as VREF |
+| a34 | Op amp pin 3 | same as VREF |
+| a32 | Op amp pin 1 | same as VREF |
 
 **If a32 reads close to 9V or close to 0V:** the d32–d33 wire is missing, or R1 isn't reaching row 39.
 **If VREF isn't about half:** check R2 and R3 with the ohm setting (both should be 10k), and check the R2 → +9V wire in a42.
@@ -362,7 +371,7 @@ Add two more loose wires:
 |---|---|
 | No sound | Battery off, a ground wire missing, or the c16 → c26 wire missing |
 | Dull or quiet sound | The guitar isn't going through the buffer: check C1 (b34–b37) and the guitar wire in a37 |
-| Crackly distortion | Low battery (h32 below 7V), or an LM358 chip |
+| Crackly distortion | Low battery (h32 below 7V), or an LM358 or TL072 chip (see the op-amp table) |
 | Loud hum | Laptop charger plugged in, or a loose sleeve clip |
 
 Unplug the battery when you're done.
@@ -518,16 +527,18 @@ This tells us which battery the guitar will need.
    **j2** is row **2**, next to Seed pin **39**. Not row 1 (pin 40), not row 3 (pin 38).
 6. Snap the battery on. Play the guitar.
 7. Read the meter. Write the number down. Example: 0.130 A = 130 mA.
-8. Battery hours ≈ **500 ÷ your mA number**. A 9V alkaline holds about 500 mAh, so 130 mA gives about 4 hours.
-9. When you're done:
+8. Rough estimate: battery hours ≈ **500 ÷ your mA number**. Treat it as an upper limit. A 9V alkaline only holds about 500 mAh when the current is small, and much less at the 100+ mA the Seed draws.
+9. Put things back:
    1. Battery off.
    2. Put the meter's red probe back in its normal socket.
    3. Put the battery's red wire straight back into the red rail (right), row 46.
+10. **Real runtime test:** snap on a **fresh** battery and write down the time. Leave the Seed running; you don't need to play. Check it every half hour. When the LED goes out or the sound cuts out, write down the time again.
 
 **Check (the stage 2 finish line):**
 
 - [ ] The guitar plays through the amp models with no USB cable attached.
 - [ ] You wrote down the mA number.
+- [ ] You timed how long a fresh battery really lasts.
 
 | Problem | Likely cause |
 |---|---|
