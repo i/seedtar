@@ -17,6 +17,17 @@ Every wiring step has a picture and a table, and they show the same holes. Click
 
 **Tracking your progress.** On the website, every part list, wiring table and **Check** has boxes to tick as you go. Your ticks are saved in your browser, on this device only. The **Clear my ticks** button at the top removes them.
 
+**How long it takes.** These are rough guesses for a first build, going slowly and checking every hole. They aren't measured, and waiting for parts isn't included.
+
+| Stage | Hands-on time | Good places to stop |
+|---|---|---|
+| 1. Hello world | 2½–4½ h, plus 45–60 min if you have to solder the Seed's headers | After step 5 |
+| 2. NAM | 2–4 h, plus a 3–4 h battery test that runs on its own | After step 7 |
+
+- **Order the parts first.** Steps 1–5 of stage 1 only need the Seed, the breadboard, wires, C4, R5 and R6, so you can do them while the rest ships.
+- **Most of the time goes into fixing mistakes, not building.** If every number in stage 1, step 7 matches the first time, expect the low end. One wire in the wrong row can add an hour.
+- **Pre-cut jumper wires** save about an hour across both stages, compared with cutting and stripping your own.
+
 ---
 
 ## Before you start: the basics
@@ -110,6 +121,8 @@ Every Seed pin used in this plan:
 
 **Done when:** your guitar plays through the Seed and sounds exactly like it does plugged straight into the amp.
 
+**Time:** about 2½–4½ hours.
+
 ### Bill of materials
 
 | Part | Qty | Notes | Have it? |
@@ -163,6 +176,8 @@ Every chip in this table has the same pin layout, so the instructions don't chan
 
 #### 1. Make the light blink
 
+*About 15–30 min. If your Seed has no headers, solder them on first: add 45–60 min.*
+
 1. Open **Chrome** and go to <https://flash.daisy.audio>.
 2. Plug the Seed into the Mac with the USB-C cable. Leave it off the breadboard for now.
 3. Put the Seed in "listening mode" (the bootloader):
@@ -177,6 +192,8 @@ Every chip in this table has the same pin layout, so the instructions don't chan
 
 #### 2. Load the "pass the sound through" program
 
+*About 5–10 min.*
+
 1. Do the BOOT/RESET trick from step 1.3 again.
 2. On the web page, open the **Select an Example** tab and pick **bypass** (from the Seed examples). Flash it.
 
@@ -185,6 +202,8 @@ This program copies whatever comes into the Seed's audio input straight out of i
 - [ ] **Check:** the web page says the flash finished, and the USER light stops blinking.
 
 #### 3. Put the Seed on the breadboard + ground wires
+
+*About 20–30 min.*
 
 [![Stage 1, step 3](diagrams/s1-3.svg)](diagrams/s1-3.svg)
 
@@ -214,6 +233,8 @@ This program copies whatever comes into the Seed's audio input straight out of i
 
 #### 4. Build the output parts
 
+*About 10–15 min.*
+
 These parts sit between the Seed and your amp. You keep them for every later stage.
 
 [![Stage 1, step 4](diagrams/s1-4.svg)](diagrams/s1-4.svg)
@@ -225,6 +246,8 @@ These parts sit between the Seed and your amp. You keep them for every later sta
 | R5 100Ω | d22 | d25 |
 
 #### 5. Play music through the Seed
+
+*About 15–30 min.*
 
 [![Stage 1, step 5](diagrams/s1-5.svg)](diagrams/s1-5.svg)
 
@@ -265,6 +288,8 @@ Keep the battery **off its clip** until the end of 6b.
 
 ##### 6a. The chip, its power, and VREF
 
+*About 30–45 min.*
+
 [![Stage 1, step 6a](diagrams/s1-6a.svg)](diagrams/s1-6a.svg)
 
 1. Push the **op amp** across the middle gap with its **notch pointing up**, toward the Seed:
@@ -290,6 +315,8 @@ Keep the battery **off its clip** until the end of 6b.
 Row 39 on the left (a39–e39) is **VREF**: R2 and R3 split the 9V in half there. **C5** sits right next to pin 8 and smooths the chip's power. Keep its legs short.
 
 ##### 6b. Signal parts + battery
+
+*About 20–30 min.*
 
 [![Stage 1, step 6b](diagrams/s1-6b.svg)](diagrams/s1-6b.svg)
 
@@ -329,6 +356,8 @@ Seed pin 18 ──C4(+)──┬──R5── OUT (b25)
 
 #### 7. Measure before you plug in the guitar
 
+*About 15–45 min. Fast if every number matches. If one doesn't, this is where you'll find the mistake.*
+
 1. Snap the battery onto the clip. **No USB yet.**
 2. Set the multimeter to **DC volts** (V with a straight line, 20V range if it asks).
 3. Touch the **black** probe to any blue rail. Touch the **red** probe to each point below:
@@ -347,6 +376,8 @@ Seed pin 18 ──C4(+)──┬──R5── OUT (b25)
 - [ ] **Check:** all four numbers match. Do not continue until they do.
 
 #### 8. Play the guitar through the Seed
+
+*About 10–20 min.*
 
 [![Stage 1, step 8](diagrams/s1-8.svg)](diagrams/s1-8.svg)
 
@@ -382,6 +413,8 @@ Unplug the battery when you're done.
 
 **Done when:** you play through four amp sounds, switch between them, and know how long a 9V battery will last.
 
+**Time:** about 2–4 hours hands-on, plus a 3–4 hour battery test that runs on its own.
+
 We use the free, open-source firmware from the TONE3000 × Daisy DIY pedal (<https://github.com/tone-3000/t3k-diy-pedal>). It installs from a web page, so you don't need any programming tools yet. It was made for a pedal with 6 knobs, a 4-way switch, a footswitch and LEDs. On the breadboard we fake those with wires:
 
 | Pedal part | What the firmware reads | What we do on the breadboard |
@@ -412,6 +445,8 @@ Everything from stage 1 stays on the board. Add:
 
 #### 1. Wire the fake knobs
 
+*About 20–30 min.*
+
 USB and battery **unplugged**.
 
 [![Stage 2, step 1](diagrams/s2-1.svg)](diagrams/s2-1.svg)
@@ -432,6 +467,8 @@ The four short yellow wires join pins 22–26 together. R7 and R8 then set all f
 
 #### 2. Wire the status light and the footswitch wire
 
+*About 15–20 min.*
+
 [![Stage 2, step 2](diagrams/s2-2.svg)](diagrams/s2-2.svg)
 
 | Part | One end goes in | Other end goes in |
@@ -444,6 +481,8 @@ The four short yellow wires join pins 22–26 together. R7 and R8 then set all f
 The long wire runs from i6 **over the top of the Seed** and down to f28. Only its two ends plug in.
 
 #### 3. Install the NAM firmware
+
+*About 15–30 min.*
 
 1. Go to <https://www.tone3000.com/diy-pedal/app> in **Chrome** and sign in with your TONE3000 account.
 2. Plug the Seed into the Mac. Do the **BOOT/RESET** trick (hold BOOT, press and release RESET, let go of BOOT).
@@ -458,6 +497,8 @@ There are no amp models on the Seed yet, so it passes the guitar straight throug
 
 #### 4. Pick your amp sounds
 
+*About 30–90 min. Browsing tones is easy to get lost in.*
+
 1. In the app, pick **preset 1** with the on-screen knob.
 2. Click **block 1** and choose an amp tone. The app only shows tones that will fit.
 3. **Important for the PA:** a PA has no guitar speaker cabinet, and an amp model without a cabinet sounds fizzy and harsh. Do one of these:
@@ -470,6 +511,8 @@ There are no amp models on the Seed yet, so it passes the guitar straight throug
 
 #### 5. Send the sounds to the Seed
 
+*About 10–20 min.*
+
 1. With the Seed plugged in and running, click **Flash to pedal**.
 2. Click **Send DFU trigger** and pick the Seed's serial port from the pop-up. The LED blinks twice.
 3. Click **Connect and flash** and pick the DFU device. Wait until it finishes and the Seed restarts.
@@ -478,12 +521,16 @@ There are no amp models on the Seed yet, so it passes the guitar straight throug
 
 #### 6. Play
 
+*About 10–15 min.*
+
 1. Guitar and amp hooked up as in stage 1, step 8. Battery on, USB plugged in.
 2. Start the amp at **low volume**. Use the clean channel, because the Seed is now the amp.
 
 - [ ] **Check:** the guitar sounds like preset 1's amp. Roll the guitar's volume knob down: the amp should clean up, just like a real amp.
 
 #### 7. Switch presets and bypass
+
+*About 10–20 min.*
 
 [![Stage 2, step 7](diagrams/s2-7.svg)](diagrams/s2-7.svg)
 
@@ -507,6 +554,8 @@ There are no amp models on the Seed yet, so it passes the guitar straight throug
 - [ ] **Check:** all four presets sound different, and bypass works.
 
 #### 8. Run on battery alone and measure how long it will last
+
+*About 20–30 min, plus 3–4 h for the runtime test at the end. That part runs on its own; you only check it every half hour.*
 
 This tells us which battery the guitar will need.
 
