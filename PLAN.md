@@ -48,16 +48,18 @@ If the letters printed on your board run the other way, ignore them and count fr
 - Left and right of the middle gap are **not** connected.
 - Two holes in different rows are only connected if you put a wire or a part between them.
 
-**Rails.** There are two long strips down each edge:
+**Rails.** There are two long strips down each edge. From left to right they go **red, blue, red, blue**:
 
 | In the pictures | Name in this plan | Used for |
 |---|---|---|
 | L+ (far left, red line) | red rail (left) | +9V |
-| L− (left, blue line) | blue rail (left) | ground |
-| R− (right, blue line) | blue rail (right) | ground |
-| R+ (far right, red line) | red rail (right) | +9V |
+| L− (left, next to column a, blue line) | blue rail (left) | ground |
+| R+ (right, next to column j, red line) | red rail (right) | +9V |
+| R− (far right, blue line) | blue rail (right) | ground |
 
 If the red and blue lines on your board are in different spots, follow the **color**, not the position.
+
+**On the right side, ground is the outer strip.** Every wire or leg going to the blue rail (right) reaches over the red strip. Make sure it doesn't touch the red strip or go into it.
 
 **Ground** is the shared "zero" that every part measures from. Everything marked "ground" goes to a blue rail.
 
@@ -228,8 +230,9 @@ This program copies whatever comes into the Seed's audio input straight out of i
 2. Touch one probe to the blue rail (left) at **row 1** and the other at **row 50**. It should beep. Do the same for the other three rails.
 3. If a rail doesn't beep, find the break, usually around row 30. Bridge it with a short wire in the **same** rail.
 4. Touch the blue rail (left) and the blue rail (right). It should beep, because of the black bridge.
+5. Touch the red rail (right) and the blue rail (right) in the same row. It should **not** beep. Do the same on the left side.
 
-- [ ] **Check:** all four rails beep from row 1 to row 50, and the two blue rails beep to each other.
+- [ ] **Check:** all four rails beep from row 1 to row 50, the two blue rails beep to each other, and no red rail beeps to a blue one.
 
 #### 4. Build the output parts
 

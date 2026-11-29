@@ -8,10 +8,11 @@ PLAN.md uses, so the pictures and the tables can't disagree.
 
     python3 diagrams/make_diagrams.py > /tmp/tables.md
 
-Breadboard: standard 830-hole board held upright, row 1 at the top,
-columns a-e left of the middle gap and f-j right of it. Rails (long strips
-down each edge), outer to inner: left "L+" (red, +9V) and "L-" (blue,
-ground); right "R-" (blue, ground) and "R+" (red, +9V).
+Breadboard: 830-hole board held upright, row 1 at the top, columns a-e left
+of the middle gap and f-j right of it. Rails (long strips down each edge),
+left to right: "L+" (red, +9V), "L-" (blue, ground), then after column j
+"R+" (red, +9V) and "R-" (blue, ground). That is red, blue, red, blue, the
+layout of the board this plan is built on.
 
 Seed3: USB-C pointing up (off the top edge), pins in columns d and h,
 rows 1-20. Column d row N is Seed pin N (1-20); column h row N is Seed pin
@@ -39,9 +40,9 @@ COL_X = {
     "L+": 0, "L-": 1,
     "a": 3, "b": 4, "c": 5, "d": 6, "e": 7,
     "f": 10, "g": 11, "h": 12, "i": 13, "j": 14,
-    "R-": 16, "R+": 17,
+    "R+": 16, "R-": 17,
 }
-BOARD_W = (COL_X["R+"] + 1) * P
+BOARD_W = (max(COL_X.values()) + 1) * P
 WIDTH = X0 + BOARD_W + 380
 HEIGHT = Y0 + (ROWS + 3) * P + 10
 
@@ -210,8 +211,11 @@ def board_svg() -> list[str]:
     for col in ("L+", "L-", "R-", "R+"):
         x = X0 + COL_X[col] * P
         color = RED if col[1] == "+" else BLUE
-        # Stripe on the side away from the rail's partner: L+ left, L- right, R- left, R+ right.
-        stripe_left = (col[0] == "L") == (col[1] == "+")
+        # Like a real board: the outer strip's line runs along the board edge, the
+        # inner strip's line along the side facing the holes.
+        side = [COL_X[c] for c in COL_X if len(c) == 2 and c[0] == col[0]]
+        outer = COL_X[col] == (min(side) if col[0] == "L" else max(side))
+        stripe_left = outer if col[0] == "L" else not outer
         sx = x - P * 0.45 if stripe_left else x + P * 0.45
         out.append(line(sx, Y0 + P * 0.5, sx, Y0 + ROWS * P + P * 0.3, color, 2))
         out.append(svg_text(x, Y0 - P * 0.9, col.replace("-", "−"), 10, "middle", "bold", color))
