@@ -15,6 +15,8 @@ Later stages (guitar knobs, power, moving to perfboard, installing) come after t
 
 Every wiring step has a picture and a table, and they show the same holes. Click a picture to open it full size. Both come from `diagrams/make_diagrams.py`. If you change the layout, edit that file and run `python3 diagrams/make_diagrams.py`. Don't edit the pictures by hand.
 
+**Tracking your progress.** On the website, every part list, wiring table and **Check** has boxes to tick as you go. Your ticks are saved in your browser, on this device only. The **Clear my ticks** button at the top removes them.
+
 ---
 
 ## Before you start: the basics
@@ -111,24 +113,24 @@ Every Seed pin used in this plan:
 
 | Part | Qty | Notes | Have it? |
 |---|---|---|---|
-| Daisy Seed3 | 1 | It needs pins (headers) sticking out underneath. If it doesn't have them, solder the two 20-pin headers on first. | ✅ |
+| Daisy Seed3 | 1 | It needs pins (headers) sticking out underneath. If it doesn't have them, solder the two 20-pin headers on first. | |
 | USB-C cable | 1 | Must carry **data**. Some cables only charge. If the Seed never shows up on the computer, try another cable. | |
-| Mac with Chrome or Edge | 1 | Safari can't flash the Seed. | ✅ |
-| Breadboard | 1 | Full size (830 holes, 63 rows). The plan uses rows 1–50. | ✅ |
+| Mac with Chrome or Edge | 1 | Safari can't flash the Seed. | |
+| Breadboard | 1 | Full size (830 holes, 63 rows). The plan uses rows 1–50. | |
 | Jumper wires | ~25 | Mostly short. A pre-cut kit with 1-, 2- and 3-row lengths makes the short hops much easier. | |
-| Alligator clip leads | 4 | | ✅ |
+| Alligator clip leads | 4 | | |
 | Multimeter | 1 | Must have DC volts, a continuity "beep", and a **10A** socket. Cheap ones are fine. | |
-| 9V battery + snap clip | 1 | | ✅ battery |
-| TL072 op amp | 1 | See the op-amp table below. | ? |
+| 9V battery + snap clip | 1 | | |
+| TL072 op amp | 1 | See the op-amp table below. | |
 | 1MΩ resistor | 1 | R1 | |
-| 10kΩ resistor | 2 | R2, R3 | ✅ kit |
-| 1kΩ resistor | 1 | R4 | ✅ kit |
-| 100Ω resistor | 1 | R5 | ✅ kit |
-| 100kΩ resistor | 1 | R6 | ✅ kit |
-| 47nF capacitor | 1 | C1. Small, no direction. Marked "473". Anything from 22nF ("223") to 100nF ("104") works. | ✅ kit |
-| 47µF electrolytic capacitor | 1 | C2. Anything from 22µF to 100µF works. | ✅ kit |
-| 10µF electrolytic capacitor | 2 | C3, C4 | ✅ kit |
-| Phone or laptop with a headphone jack | 1 | A USB-C-to-headphone dongle is fine. | ✅ |
+| 10kΩ resistor | 2 | R2, R3 | |
+| 1kΩ resistor | 1 | R4 | |
+| 100Ω resistor | 1 | R5 | |
+| 100kΩ resistor | 1 | R6 | |
+| 47nF capacitor | 1 | C1. Small, no direction. Marked "473". Anything from 22nF ("223") to 100nF ("104") works. | |
+| 47µF electrolytic capacitor | 1 | C2. Anything from 22µF to 100µF works. | |
+| 10µF electrolytic capacitor | 2 | C3, C4 | |
+| Phone or laptop with a headphone jack | 1 | A USB-C-to-headphone dongle is fine. | |
 | 3.5mm aux cable | 1 | Carries music into the Seed. | |
 | Guitar cable (1/4") | 2 | One from the guitar, one to the amp/speaker. | |
 | Something to listen on | 1 | Guitar amp on a clean sound, a powered speaker with an aux input, or an audio interface. | |
@@ -137,12 +139,12 @@ Every Seed pin used in this plan:
 
 | Printed on the chip | Use it on 9V? |
 |---|---|
-| TL072, TL082, TL062 | ✅ Best choice |
-| NE5532, OPA2134, OPA1652 | ✅ Good |
-| LM358 | ⚠️ Works, but sounds a bit rough. OK for testing. |
-| MCP6002, MCP6004 | ❌ **No.** 9V destroys it. It's limited to 6V. |
+| TL072, TL082, TL062 | **Yes.** Best choice. |
+| NE5532, OPA2134, OPA1652 | **Yes.** Good. |
+| LM358 | **Works**, but sounds a bit rough. OK for testing. |
+| MCP6002, MCP6004 | **No.** 9V destroys it. It's limited to 6V. |
 
-All of the ✅ chips use the same pin layout, so the instructions don't change.
+All of the chips marked **Yes** use the same pin layout, so the instructions don't change.
 
 **Resistor colors** (4-band). If your resistors have 5 bands or you can't read them, measure them with the multimeter on Ω (ohms).
 
@@ -166,7 +168,8 @@ All of the ✅ chips use the same pin layout, so the instructions don't change.
    3. Let go of **BOOT**.
 4. On the web page, click the button to flash **Blink**. When the pop-up asks, pick **"DFU in FS Mode"**.
 
-**Check:** the small **USER** light next to the USB plug blinks on and off.
+- [ ] **Check:** the small **USER** light next to the USB plug blinks on and off.
+
 **If it doesn't:** do step 3 again, try another USB cable, or try another USB port.
 
 #### 2. Load the "pass the sound through" program
@@ -174,7 +177,9 @@ All of the ✅ chips use the same pin layout, so the instructions don't change.
 1. Do the BOOT/RESET trick from step 1.3 again.
 2. On the web page, open the **Select an Example** tab and pick **bypass** (from the Seed examples). Flash it.
 
-This program copies whatever comes into the Seed's audio input straight out of its audio output. The USER light stops blinking, which is normal.
+This program copies whatever comes into the Seed's audio input straight out of its audio output.
+
+- [ ] **Check:** the web page says the flash finished, and the USER light stops blinking.
 
 #### 3. Put the Seed on the breadboard + ground wires
 
@@ -201,6 +206,8 @@ This program copies whatever comes into the Seed's audio input straight out of i
 2. Touch one probe to the blue rail (left) at **row 1** and the other at **row 50**. It should beep. Do the same for the other three rails.
 3. If a rail doesn't beep, find the break, usually around row 30. Bridge it with a short wire in the **same** rail.
 4. Touch the blue rail (left) and the blue rail (right). It should beep, because of the black bridge.
+
+- [ ] **Check:** all four rails beep from row 1 to row 50, and the two blue rails beep to each other.
 
 #### 4. Build the output parts
 
@@ -236,7 +243,8 @@ Add four **loose wires**. Each one has one end in the board and the other end fr
 5. Plug the Seed into the Mac. USB powers it.
 6. Turn the amp to low volume. Play music on the phone at about half volume.
 
-**Check:** you hear the music from the amp.
+- [ ] **Check:** you hear the music from the amp.
+
 **If you hear a hum:** unplug the laptop's charger. If you hear nothing, redo the rail beep test from step 3.
 
 When it works:
@@ -327,7 +335,7 @@ Seed pin 18 ──C4(+)──┬──R5── OUT (b25)
 **If VREF isn't about half:** check R2 and R3 with the ohm setting (both should be 10k), and check the R2 → +9V wire in a42.
 **If h32 reads 0V:** the battery is flat, or the red bridge or the chip power wire is missing.
 
-**Check:** all four numbers match. Do not continue until they do.
+- [ ] **Check:** all four numbers match. Do not continue until they do.
 
 #### 8. Play the guitar through the Seed
 
@@ -346,8 +354,9 @@ Add two more loose wires:
 4. Amp at low volume. Play.
 
 **Check (the stage 1 finish line):**
-- The guitar sounds the same as when it's plugged straight into the amp: just as bright, just as loud.
-- Turning the guitar's volume knob works normally.
+
+- [ ] The guitar sounds the same as when it's plugged straight into the amp: just as bright, just as loud.
+- [ ] Turning the guitar's volume knob works normally.
 
 | Problem | Likely cause |
 |---|---|
@@ -383,12 +392,12 @@ Everything from stage 1 stays on the board. Add:
 
 | Part | Qty | Notes | Have it? |
 |---|---|---|---|
-| 10kΩ resistor | 2 | R7, R8: the "noon" knob voltage | ✅ kit |
-| 1kΩ resistor | 1 | R9: for the LED | ✅ kit |
+| 10kΩ resistor | 2 | R7, R8: the "noon" knob voltage | |
+| 1kΩ resistor | 1 | R9: for the LED | |
 | LED (any color) | 1 | Status light | |
 | Jumper wires | ~12 | Including one **long** wire (about 10 cm) for the LED | |
 | TONE3000 account | 1 | Free, at <https://www.tone3000.com>. This is where the amp models come from. | |
-| Chrome or Edge | | Same as stage 1 | ✅ |
+| Chrome or Edge | | Same as stage 1 | |
 
 ### Steps
 
@@ -432,9 +441,11 @@ The long wire runs from i6 **over the top of the Seed** and down to f28. Only it
 3. Click **Install firmware**. When the pop-up asks, pick **"DFU in FS Mode"**. This first installs the "Daisy bootloader".
 4. The Seed restarts and its light starts "breathing" (fading in and out). The app asks you to connect again. Pick **"Daisy Bootloader"**. Now it installs the real firmware.
 
-**Check:** the **LED** you added turns on.
+- [ ] **Check:** the **LED** you added turns on.
 
-There are no amp models on the Seed yet, so it passes the guitar straight through. Plug in the battery and the guitar as in stage 1, step 8. **Check:** the guitar comes through, a little quieter than before, because the output "knob" sits at noon.
+There are no amp models on the Seed yet, so it passes the guitar straight through. Plug in the battery and the guitar as in stage 1, step 8.
+
+- [ ] **Check:** the guitar comes through, a little quieter than before, because the output "knob" sits at noon.
 
 #### 4. Pick your amp sounds
 
@@ -446,18 +457,22 @@ There are no amp models on the Seed yet, so it passes the guitar straight throug
 4. Press the **play** button under the chain to preview it in the browser.
 5. Fill presets 2, 3 and 4 the same way. Try a clean amp, a crunchy amp, and a high-gain amp.
 
+- [ ] **Check:** all four presets have an amp tone, and each one either is a "full rig" or has a cab IR in block 2.
+
 #### 5. Send the sounds to the Seed
 
 1. With the Seed plugged in and running, click **Flash to pedal**.
 2. Click **Send DFU trigger** and pick the Seed's serial port from the pop-up. The LED blinks twice.
 3. Click **Connect and flash** and pick the DFU device. Wait until it finishes and the Seed restarts.
 
+- [ ] **Check:** the app says the flash finished, and the LED comes back on after the restart.
+
 #### 6. Play
 
 1. Guitar and amp hooked up as in stage 1, step 8. Battery on, USB plugged in.
 2. Start the amp at **low volume**. Use the clean channel, because the Seed is now the amp.
 
-**Check:** the guitar sounds like preset 1's amp. Roll the guitar's volume knob down: the amp should clean up, just like a real amp.
+- [ ] **Check:** the guitar sounds like preset 1's amp. Roll the guitar's volume knob down: the amp should clean up, just like a real amp.
 
 #### 7. Switch presets and bypass
 
@@ -480,7 +495,7 @@ There are no amp models on the Seed yet, so it passes the guitar straight throug
 
 **LED blinking fast** means the signal is too loud and clipping. Turn the guitar's volume down a little.
 
-**Check:** all four presets sound different, and bypass works.
+- [ ] **Check:** all four presets sound different, and bypass works.
 
 #### 8. Run on battery alone and measure how long it will last
 
@@ -510,8 +525,9 @@ This tells us which battery the guitar will need.
    3. Put the battery's red wire straight back into the red rail (right), row 46.
 
 **Check (the stage 2 finish line):**
-- The guitar plays through the amp models with no USB cable attached.
-- You wrote down the mA number.
+
+- [ ] The guitar plays through the amp models with no USB cable attached.
+- [ ] You wrote down the mA number.
 
 | Problem | Likely cause |
 |---|---|
