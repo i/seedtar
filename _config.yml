@@ -1,0 +1,16 @@
+title: Seed3 Guitar
+description: A Daisy Seed3 running NAM inside a Stratocaster, built on a breadboard first.
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+exclude:
+  - diagrams/make_diagrams.py
